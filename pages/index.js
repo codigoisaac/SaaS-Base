@@ -1,6 +1,13 @@
 function Home() {
   return (
-    <>
+    <main
+      style={{
+        maxWidth: "clamp(300px, 90vw, 700px)",
+        margin: "0 auto",
+        padding: "1rem",
+        width: "100%",
+      }}
+    >
       <h1>SaaS Base</h1>
 
       <h2>
@@ -125,7 +132,21 @@ function Home() {
 
         <li>And other stuff that I may have forgotten to include here.</li>
       </ul>
-    </>
+
+      <small>
+        Please, help your fellow developer to ascend in its carreer and{" "}
+        <a href="https://github.com/codigoisaac/saas-base">
+          give the project a star on GitHub
+        </a>{" "}
+        🍻
+      </small>
+
+      <br />
+      <br />
+      <br />
+
+      <i>Thank you for using SaaS Base.</i>
+    </main>
   );
 }
 
