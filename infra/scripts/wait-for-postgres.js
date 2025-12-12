@@ -4,7 +4,9 @@ function checkPostgres() {
   exec("docker exec postgres-dev pg_isready --host localhost", handleReturn);
 
   function handleReturn(error, stdout) {
-    if (stdout.search("accepting connections") === -1) {
+    const postgresIsReady = stdout.search("accepting connections") !== -1;
+
+    if (!postgresIsReady) {
       process.stdout.write(".");
       checkPostgres();
       return;
@@ -15,4 +17,5 @@ function checkPostgres() {
 }
 
 process.stdout.write("\n\n🔴 Waiting for Postgres to accept connections...");
+
 checkPostgres();
