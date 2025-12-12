@@ -1,8 +1,19 @@
 # SaaS-Base
 
-## Description
+An elegant foundation for your next SaaS project, featuring:
 
-A nice starting point for SaaS projects.
+- A unified `npm run dev` workflow that:
+  - Starts the project's Docker stack (currently just the Postgres development database defined in `/infra/compose.yaml`).
+  - Waits for Postgres to become ready using the `/infra/scripts/wait-for-postgres.js` helper.
+  - Runs all pending database migrations once the connection is available.
+  - Boots the Next.js development server only after the database is fully prepared.
+
+- A unified `npm run test` (or simply `npm test`) workflow that:
+  - Starts the project's Docker stack (currently just the Postgres development database defined in `/infra/compose.yaml`).
+  - Waits for Postgres to become ready using the `/infra/scripts/wait-for-postgres.js` helper.
+  - Uses the `concurrently` package to run the Next.js development server and the Jest test runner in parallel, executing the project's automated tests.
+
+- A `posttest` script that will run automatically after the `test` script above, and that will stop all Docker services using the command `services:stop
 
 ## Table of Contents
 
