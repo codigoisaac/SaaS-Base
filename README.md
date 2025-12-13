@@ -1,149 +1,118 @@
 # SaaS-Base
 
-An elegant foundation for your next SaaS project, featuring:
+A **lean, fully wired foundation for SaaS development**. It provides a complete Next.js setup, **Docker-managed PostgreSQL**, structured **migrations**, and automated environment orchestration - so your project boots with a single command and stays consistent across machines.
 
-- A unified `npm run dev` workflow that:
-  - Starts the project's Docker stack (currently just the Postgres development database defined in `/infra/compose.yaml`).
-  - Waits for Postgres to become ready using the `/infra/scripts/wait-for-postgres.js` helper.
-  - Runs all pending database migrations once the connection is available.
-  - Boots the Next.js development server only after the database is fully prepared.
+The foundation also includes **integration testing**, plus enforced code quality through **ESLint** and **Prettier**. For Git hygiene, it uses **Husky**, **Commitlint**, and **Commitizen** to keep your commit history clean, predictable, and automation-friendly.
 
-- A unified `npm run test` (or simply `npm test`) workflow that:
-  - Starts the project's Docker stack (currently just the Postgres development database defined in `/infra/compose.yaml`).
-  - Waits for Postgres to become ready using the `/infra/scripts/wait-for-postgres.js` helper.
-  - Uses the `concurrently` package to run the Next.js development server and the Jest test runner in parallel, executing the project's automated tests.
+Everything is preconfigured to eliminate setup friction, prevent “works on my machine” headaches, and let you focus directly on building product features - not infrastructure.
 
-- A `posttest` script that will run automatically after the `test` script above, and that will stop all Docker services using the command `services:stop
+---
 
-## Table of Contents
+## 🚀 Features
 
-- [Description](#description)
-- [Table of Contents](#table-of-contents)
-- [Getting Started](#getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-- [Usage](#usage)
-- [Development](#development)
-  - [Scripts](#scripts)
-- [Testing](#testing)
-- [Contributing](#contributing)
-- [License](#license)
+### 🌟 Automated Dev Workflow
 
-## Getting Started
+The automated development workflow ensures you never waste time manually preparing your environment.
 
-This section will guide you through setting up the project locally.
+Instead of juggling multiple terminal commands, connection waits, and database setup steps, a single script handles everything: starting infrastructure, validating service readiness, applying migrations, and booting the application. This removes entire classes of “it works on my machine” problems, keeps onboarding effortless for new developers, and makes day-to-day development dramatically smoother and more reliable.
 
-### Prerequisites
+The `dev` script performs everything in sequence:
 
-Before you begin, ensure you have the following installed:
+1. Starts Docker services
+2. Waits for PostgreSQL
+3. Applies migrations
+4. Runs Next.js in development mode
 
-- Node.js (version specified in `.nvmrc`): `18`
-- Docker and Docker Compose
-
-### Installation
-
-1.  Clone the repository:
-
-    ```bash
-    git clone https://github.com/codigoisaac/SaaS-Base.git
-    cd SaaS-Base
-    ```
-
-2.  Install dependencies:
-
-    ```bash
-    npm install
-    ```
-
-3.  Set up the environment:
-    - Copy `.env.development` and modify the variables as needed.
-
-4.  Start the services using Docker Compose:
-
-    ```bash
-    npm run services:up
-    ```
-
-## Usage
-
-Explain how to use the application. Include examples and use cases.
-
-## Development
-
-### Scripts
-
-The following scripts are available for development:
-
-- `dev`: Starts the development server, database, and runs migrations.
-  ```bash
-  npm run dev
-  ```
-- `test`: Runs the test suite.
-  ```bash
-  npm run test
-  ```
-- `test:watch`: Runs the test suite in watch mode.
-  ```bash
-  npm run test:watch
-  ```
-- `services:up`: Starts the Docker services.
-  ```bash
-  npm run services:up
-  ```
-- `services:stop`: Stops the Docker services.
-  ```bash
-  npm run services:stop
-  ```
-- `services:down`: Stops and removes the Docker containers.
-  ```bash
-  npm run services:down
-  ```
-- `services:wait:database`: Waits for the PostgreSQL database to be ready.
-  ```bash
-  npm run services:wait:database
-  ```
-- `migrations:create`: Creates a new migration file.
-  ```bash
-  npm run migrations:create
-  ```
-- `migrations:up`: Runs the database migrations.
-  ```bash
-  npm run migrations:up
-  ```
-- `lint:prettier:check`: Checks code formatting with Prettier.
-  ```bash
-  npm run lint:prettier:check
-  ```
-- `lint:prettier:fix`: Fixes code formatting with Prettier.
-  ```bash
-  npm run lint:prettier:fix
-  ```
-- `lint:eslint:check`: Checks for ESLint issues.
-  ```bash
-  npm run lint:eslint:check
-  ```
-- `commit`: Uses commitizen to create conventional commits.
-  ```bash
-  npm run commit
-  ```
-
-## Testing
-
-To run the tests, use the following command:
+Run it with:
 
 ```bash
-npm test
+npm run dev
 ```
 
-## Contributing
+Under the hood, what this command will do is:
 
-Contributions are welcome! Please follow these steps:
+```
+npm run services:up && npm run services:wait:database && npm run migrations:up && next dev
+```
 
-1.  Fork the repository.
-2.  Create a new branch for your feature or bug fix.
-3.  Make your changes and commit them using conventional commits.
-4.  Submit a pull request.
+### 🌟 Husky + Commitlint + Commitizen
 
-## License
+To ensure your project’s Git history stays clean, consistent, and reliable.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+Husky enforces checks before bad commits sneak in, Commitlint guarantees every commit message follows a predictable and searchable format, and Commitizen gives contributors an easy, structured way to write proper commit messages without memorizing conventions. Together, they prevent chaotic commit logs, improve collaboration, power automated changelogs, and make long-term maintenance far less painful.
+
+- Husky hooks installed automatically through `prepare` script
+- Commitlint enforces conventional commits
+- Commitizen interactive prompts via:
+
+```bash
+npm run commit
+```
+
+### 🌟 Jest Test Suite (Integration-Ready)
+
+- Jest fully configured for ESM
+- Integration tests located in `tests/integration/api/v1/...`
+- Tests call real Next.js API routes
+- CI test flow automatically spins up services and runs migrations
+- Scripts:
+  - `npm test`
+  - `npm run test:watch`
+  - `npm run test:ci` — runs Next.js + Jest concurrently
+
+### 🏅 GitHub Actions to ensure quality
+
+Made to ensure the project grows in a clean, secure and professional way, running this GitHub Action on all pull requests:
+
+- Automated tests
+- Commit linting
+- Code quality linting
+- Code style linting
+
+If you or someone else ever make a bad PR, GitHub will let you know.
+
+![alt text](image.png)
+
+> Tip: You can make the tests Required for merge in GitHub's interface. That way, if some check don't pass, the Merge button won't be available, adding some extra security for the project.
+
+### 🐳 Dockerized Local Environment
+
+Docker Compose (`infra/compose.yaml`) that provides a PostgreSQL container.
+
+Service commands:
+
+- `npm run services:up` — start infrastructure containers
+- `npm run services:stop` — stop containers
+- `npm run services:down` — remove containers and volumes
+
+### 🐘 PostgreSQL + Migrations
+
+- PostgreSQL managed via Docker Compose
+- Automatic database readiness check (`infra/scripts/wait-for-postgres.js`)
+- Migration system powered by **node-pg-migrate**
+- Migration files stored in `infra/migrations`
+- Scripts:
+  - `npm run migrations:create` — create a new migration file
+  - `npm run migrations:up` — apply pending migrations
+
+### 🏘️ Next.js Application Structure
+
+- API routes organized under `pages/api/v1/...`
+- Example endpoints (such as `status`)
+- Ready-to-expand modular folder structure
+- ESM-first setup (`"type": "module"` in package.json)
+
+### 🧼 ESLint + Prettier
+
+- ESLint with Next.js, Jest, and Prettier integrations
+- Prettier config prewired
+- Linting commands:
+  - `npm run lint:eslint:check`
+  - `npm run lint:prettier:check`
+  - `npm run lint:prettier:fix`
+
+---
+
+## 📜 License
+
+MIT License.
