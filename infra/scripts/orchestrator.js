@@ -1,5 +1,5 @@
 import retry from "async-retry";
-import database from "infra/database";
+import database from "../database";
 
 async function waitForAllServices() {
   await waitForWebServer();

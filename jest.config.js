@@ -1,7 +1,7 @@
-const dotenv = require("dotenv");
-dotenv.config({ path: ".env.development" });
+import dotenv from "dotenv";
+import nextJest from "next/jest.js";
 
-const nextJest = require("next/jest");
+dotenv.config({ path: ".env.development" });
 
 const createJestConfig = nextJest({
   dir: ".",
@@ -12,4 +12,4 @@ const jestConfig = createJestConfig({
   testTimeout: 60000,
 });
 
-module.exports = jestConfig;
+export default jestConfig;
