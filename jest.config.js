@@ -9,7 +9,7 @@ const createJestConfig = nextJest({
 
 const jestConfig = createJestConfig({
   moduleDirectories: ["node_modules", "<rootDir>"],
-  testTimeout: 60000,
+  testTimeout: 15000,
 });
 
 export default jestConfig;
