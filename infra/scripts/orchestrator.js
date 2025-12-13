@@ -1,5 +1,7 @@
 import retry from "async-retry";
-import database from "infra/database";
+import database from "../database";
+
+// Web server must be running in order for the tests to work. Otherwise they will take some time and then timeout. Make sure you ran `npm run dev` on another terminal.
 
 async function waitForAllServices() {
   await waitForWebServer();
