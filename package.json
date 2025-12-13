@@ -13,6 +13,7 @@
   "license": "MIT",
   "author": "Isaac Muniz",
   "main": "index.js",
+  "type": "module",
   "scripts": {
     "dev": "npm run services:up && npm run services:wait:database && npm run migrations:up && next dev",
     "test": "npm run services:up && npm run services:wait:database && concurrently --names next,jest --hide next --kill-others --success command-jest 'next dev' 'jest --runInBand --verbose'",
@@ -34,8 +35,8 @@
     "async-retry": "1.3.3",
     "dotenv": "17.2.3",
     "dotenv-expand": "12.0.3",
-    "next": "16.0.8",
-    "node-pg-migrate": "7.6.1",
+    "next": "16.0.10",
+    "node-pg-migrate": "8.0.4",
     "pg": "8.16.3",
     "react": "19.2.1",
     "react-dom": "19.2.1"
